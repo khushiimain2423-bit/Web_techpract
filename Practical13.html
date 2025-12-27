@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .converter {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    input[type="number"] {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #e67e22;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 8px;
+      border: none;
+      border-radius: 6px;
+      background-color: #e67e22;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #d35400;
+      transform: scale(1.1);
+    }
+
+    button:active {
+      background-color: #a84300;
+      transform: scale(0.95);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #27ae60;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="converter">
+    <h1>Temperature Converter</h1>
+    <input type="number" id="temp" placeholder="Enter temperature">
+
+    <div>
+      <button onclick="toFahrenheit()">Convert to Fahrenheit</button>
+      <button onclick="toCelsius()">Convert to Celsius</button>
+      <button onclick="scopeDemo()">Scope Demo</button>
+    </div>
+
+    <div id="result">Result will appear here</div>
+  </div>
+
+  <script>
+    function toFahrenheit() {
+      let celsius = parseFloat(document.getElementById("temp").value);
+      let fahrenheit = (celsius * 9/5) + 32;
+      document.getElementById("result").innerText = celsius + "°C = " + fahrenheit + "°F";
+    }
+
+    function toCelsius() {
+      let fahrenheit = parseFloat(document.getElementById("temp").value);
+      let celsius = (fahrenheit - 32) * 5/9;
+      document.getElementById("result").innerText = fahrenheit + "°F = " + celsius.toFixed(2) + "°C";
+    }
+
+    function scopeDemo() {
+      var a = "I am var (function-scoped)";
+      let b = "I am let (block-scoped)";
+      const c = "I am const (block-scoped, cannot be reassigned)";
+
+      let result = "Scope Demonstration:\n";
+      result += a + "\n";
+      result += b + "\n";
+      result += c + "\n";
+
+      if (true) {
+        var a = "var can be redeclared inside block";
+        let b = "let is block-specific";
+        const c = "const is block-specific";
+
+        result += "\nInside block:\n";
+        result += a + "\n";
+        result += b + "\n";
+        result += c + "\n";
+      }
+
+      result += "\nOutside block again:\n";
+      result += a + "\n";
+      result += b + "\n";
+      result += c + "\n";
+
+      document.getElementById("result").innerText = result;
+    }
+  </script>
+
+</body>
+</html>

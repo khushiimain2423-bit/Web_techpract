@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demo — Links, Images, and Lists</title>
+  <style>
+    :root{
+      --bg:#f3f7fb; --card:#fff; --accent:#005f73; --muted:#4a5568;
+    }
+    body{
+      font-family: Inter, system-ui, -apple-system, Arial, sans-serif;
+      background:var(--bg);
+      margin:0; padding:32px; color:var(--muted);
+    }
+    .wrap{max-width:900px;margin:0 auto}
+    header{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);}
+    h1{color:var(--accent);margin:0 0 6px}
+    p.lead{margin:0;color:#334155}
+
+    section.card{background:var(--card);margin-top:20px;padding:18px;border-radius:10px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+    img.sample{max-width:100%;height:auto;border-radius:8px;border:1px solid #e6eef6}
+    .img-row{display:flex;gap:10px;align-items:center}
+    .img-thumb{width:120px;flex:0 0 120px}
+
+    a.external{color:var(--accent);text-decoration:none;font-weight:600}
+    a.external:hover{text-decoration:underline}
+
+    pre.code{background:#0f1724;color:#e6eef6;padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+
+    /* lists styling */
+    ul, ol{padding-left:1.1rem}
+    li{margin:6px 0}
+
+    footer{margin-top:22px;text-align:center;color:#94a3b8;font-size:13px}
+
+    @media (max-width:700px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>HTML Demo: Links, Images &amp; Lists</h1>
+      <p class="lead">A small, copy‑pasteable example showing different link types, images, and nested ordered/unordered lists.</p>
+    </header>
+
+    <section class="card">
+      <h2>Links (Anchor &amp; Mailto)</h2>
+      <p>Different kinds of links you commonly use:</p>
+      <ul>
+        <li><a class="external" href="https://www.example.com" target="_blank" rel="noopener">External link (opens in new tab)</a></li>
+        <li><a href="about.html">Relative link to an internal page (about.html)</a></li>
+        <li><a href="#features">Anchor link to the features section on this page</a></li>
+        <li><a href="mailto:hello@example.com">Email link (mailto)</a></li>
+      </ul>
+    </section>
+
+    <section class="card grid">
+      <div>
+        <h2>Images</h2>
+        <p>Use <code>&lt;img&gt;</code> with <code>alt</code> text for accessibility.</p>
+        <div class="img-row">
+          <div class="img-thumb">
+            <img class="sample" src="https://via.placeholder.com/300x200.png?text=Landscape" alt="Placeholder landscape" />
+          </div>
+          <div>
+            <img class="sample" src="https://via.placeholder.com/120x120.png?text=Avatar" alt="Avatar placeholder" />
+            <p style="margin:8px 0 0;font-size:13px;color:#334155">Tip: include descriptive <code>alt</code> text for screen readers.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2>Image as a Link</h2>
+        <p>Wrap an image with an anchor to make it clickable:</p>
+        <a href="https://www.example.com" target="_blank" rel="noopener">
+          <img class="sample" src="https://via.placeholder.com/420x110.png?text=Click+me" alt="Clickable banner example" />
+        </a>
+
+        <h3 id="features" style="margin-top:12px">Features (anchor target)</h3>
+        <p style="font-size:13px">This heading is the target for the anchor link above.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Lists: Ordered, Unordered and Nested</h2>
+
+      <h3>Unordered List (bullets)</h3>
+      <ul>
+        <li>Fruits
+          <ul>
+            <li>Apple</li>
+            <li>Banana
+              <ul>
+                <li>Cavendish</li>
+                <li>Lady Finger</li>
+              </ul>
+            </li>
+            <li>Cherry</li>
+          </ul>
+        </li>
+        <li>Vegetables</li>
+        <li>Dairy</li>
+      </ul>
+
+      <h3>Ordered List (numbers)</h3>
+      <ol>
+        <li>Prepare recipe
+          <ol>
+            <li>Gather ingredients</li>
+            <li>Preheat oven</li>
+            <li>Mix ingredients
+              <ol>
+                <li>Whisk dry items</li>
+                <li>Fold in wet items</li>
+              </ol>
+            </li>
+          </ol>
+        </li>
+        <li>Cook</li>
+        <li>Serve</li>
+      </ol>
+
+      <h3>Mixed Example: Ordered list with unordered sublist</h3>
+      <ol>
+        <li>Plan trip
+          <ul>
+            <li>Choose destination</li>
+            <li>Book flights</li>
+            <li>Pack essentials</li>
+          </ul>
+        </li>
+        <li>Travel</li>
+        <li>Return</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Code Snippet</h2>
+      <p>Quick example showing an image inside a link and a nested list:</p>
+      <pre class="code">&lt;a href="https://example.com" target="_blank" rel="noopener"&gt;
+  &lt;img src="banner.jpg" alt="Banner" /&gt;
+&lt;/a&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;Step 1
+    &lt;ul&gt;
+      &lt;li&gt;Subtask A&lt;/li&gt;
+      &lt;li&gt;Subtask B&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</pre>
+    </section>
+
+    <footer>
+      Demo created for: links, images, ordered/unordered and nested lists. Copy and paste into an <code>.html</code> file to preview.
+    </footer>
+  </div>
+</body>
+</html>

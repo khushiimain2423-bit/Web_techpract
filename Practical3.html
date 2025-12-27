@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Table Layout — Merged Cells, Alignment & Caption</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f6f8fb;padding:28px;color:#102a43}
+    .wrap{max-width:900px;margin:0 auto}
+    table.demo{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0}
+    table.demo th, table.demo td{border:1px solid #e6eef6;padding:12px}
+    table.demo caption{caption-side:top;padding:12px;font-weight:700;font-size:1.1rem;color:#0b5f6a}
+    thead th{background:#eef6f5;text-align:center}
+    .text-left{text-align:left}
+    .text-center{text-align:center}
+    .text-right{text-align:right}
+    .v-top{vertical-align:top}
+    .v-middle{vertical-align:middle}
+    .v-bottom{vertical-align:bottom}
+    .note{font-size:13px;color:#475569;margin-top:10px}
+    @media (max-width:640px){.wrap{padding:12px} table.demo td, table.demo th{padding:8px;font-size:14px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <table class="demo" aria-describedby="table-desc">
+      <caption>Quarterly Sales Report — Region &amp; Product Breakdown</caption>
+      <thead>
+        <tr>
+          <th rowspan="2">Region</th>
+          <th colspan="3">Product A (Units)</th>
+          <th colspan="2">Product B (Units)</th>
+        </tr>
+        <tr>
+          <th>Q1</th>
+          <th>Q2</th>
+          <th>Q3</th>
+          <th>Q1</th>
+          <th>Q2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="text-left v-middle">North</td>
+          <td class="text-right">1,200</td>
+          <td class="text-right">1,450</td>
+          <td class="text-right">1,600</td>
+          <td class="text-right">980</td>
+          <td class="text-right">1,120</td>
+        </tr>
+        <tr>
+          <td class="text-center v-top" colspan="3">Note: strong growth due to seasonal demand.</td>
+          <td class="text-center" colspan="2">—</td>
+        </tr>
+
+        <tr>
+          <td class="text-left">South</td>
+          <td class="text-right">900</td>
+          <td class="text-right">890</td>
+          <td class="text-right">950</td>
+          <td class="text-right">740</td>
+          <td class="text-right">800</td>
+        </tr>
+
+        <tr>
+          <td class="text-left v-bottom">Central</td>
+          <td class="text-right">1,050</td>
+          <td class="text-right">1,100</td>
+          <td class="text-right">1,220</td>
+          <td class="text-right">810</td>
+          <td class="text-right">860</td>
+        </tr>
+
+        <tr>
+          <td class="text-left" colspan="3">Total (Products A — summed Q1–Q3)</td>
+          <td class="text-right">4,720</td>
+          <td class="text-right" colspan="1">2,430</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td class="text-left" colspan="6">Generated: <strong>Nov 14, 2025</strong> — Confidential</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <p id="table-desc" class="note">This table demonstrates <code>colspan</code> and <code>rowspan</code> for merged cells, plus examples of horizontal (<em>text-left/center/right</em>) and vertical (<em>v-top/middle/bottom</em>) alignment.</p>
+  </div>
+</body>
+</html>

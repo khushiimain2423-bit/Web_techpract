@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Manipulation Demo</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+      text-align: center;
+      padding: 40px;
+      color: #333;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: white;
+      margin: 8px auto;
+      padding: 10px 15px;
+      border-radius: 8px;
+      width: 200px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease;
+    }
+
+    li:hover {
+      transform: scale(1.05);
+    }
+
+    button {
+      margin: 8px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background: #007BFF;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1> DOM Manipulation Demo</h1>
+
+  <ul id="list">
+    <li>Item 1</li>
+    <li>Item 2</li>
+  </ul>
+
+  <div>
+    <button id="btnAdd">Append Item</button>
+    <button id="btnRemove">Remove Last Item</button>
+    <button id="btnModify">Modify First Item</button>
+  </div>
+
+  <script>
+    const list = document.getElementById("list");
+
+    // Append new child node
+    document.getElementById("btnAdd").addEventListener("click", function() {
+      const newItem = document.createElement("li");
+      newItem.textContent = "New Item " + (list.children.length + 1);
+      list.appendChild(newItem);
+    });
+
+    // Remove last child node
+    document.getElementById("btnRemove").addEventListener("click", function() {
+      if (list.lastChild) {
+        list.removeChild(list.lastChild);
+      }
+    });
+
+    // Modify first child node
+    document.getElementById("btnModify").addEventListener("click", function() {
+      if (list.firstChild) {
+        list.firstChild.textContent = "✨ Modified Item 1";
+        list.firstChild.style.color = "red";
+        list.firstChild.style.fontWeight = "bold";
+      }
+    });
+  </script>
+</body>
+</html>

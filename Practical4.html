@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Form Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6fa;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      background: #ffffff;
+      padding: 25px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #174a7e;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+    .radio-group, .checkbox-group {
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 15px;
+      font-size: 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .submit-btn { background: #2563eb; color: #fff; }
+    .reset-btn { background: #e11d48; color: #fff; margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Registration Form</h1>
+
+    <form>
+      <!-- Text Input -->
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required />
+
+      <!-- Radio Buttons -->
+      <label>Gender</label>
+      <div class="radio-group">
+        <input type="radio" id="male" name="gender" value="male" /> <label for="male">Male</label><br />
+        <input type="radio" id="female" name="gender" value="female" /> <label for="female">Female</label><br />
+        <input type="radio" id="other" name="gender" value="other" /> <label for="other">Other</label>
+      </div>
+
+      <!-- Checkboxes -->
+      <label>Interests</label>
+      <div class="checkbox-group">
+        <input type="checkbox" id="sports" name="interests" value="sports" /> <label for="sports">Sports</label><br />
+        <input type="checkbox" id="music" name="interests" value="music" /> <label for="music">Music</label><br />
+        <input type="checkbox" id="travel" name="interests" value="travel" /> <label for="travel">Travel</label>
+      </div>
+
+      <!-- Select Menu -->
+      <label for="country">Country</label>
+      <select id="country" name="country">
+        <option value="india">India</option>
+        <option value="usa">USA</option>
+        <option value="uk">UK</option>
+        <option value="canada">Canada</option>
+      </select>
+
+      <!-- Buttons -->
+      <button type="submit" class="submit-btn">Submit</button>
+      <button type="reset" class="reset-btn">Reset</button>
+    </form>
+  </div>
+</body>
+</html>

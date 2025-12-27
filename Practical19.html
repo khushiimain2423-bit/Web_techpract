@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Canvas Shapes Demo</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fff1eb 0%, #ace0f9 100%);
+      margin: 0;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #333;
+    }
+    h1 {
+      margin: 0 0 12px;
+    }
+    #wrap {
+      background: white;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    canvas {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      display: block;
+    }
+    button {
+      margin-top: 12px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <h1>Canvas Shapes & Colors</h1>
+
+  <div id="wrap">
+    <canvas id="canvas" width="500" height="320"></canvas>
+    <button id="redraw">Redraw</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    function draw() {
+      // Clear canvas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Background gradient
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, '#f3f9ff');
+      grad.addColorStop(1, '#e6f7ff');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Filled rectangle
+      ctx.fillStyle = '#ff6b6b';
+      ctx.fillRect(30, 30, 120, 80);
+
+      // Stroked rectangle
+      ctx.strokeStyle = '#1e90ff';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(170, 30, 120, 80);
+
+      // Circle (fill + stroke)
+      ctx.beginPath();
+      ctx.arc(380, 70, 40, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffd166';
+      ctx.fill();
+      ctx.strokeStyle = '#6c5ce7';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Line
+      ctx.beginPath();
+      ctx.moveTo(40, 140);
+      ctx.lineTo(220, 200);
+      ctx.strokeStyle = '#2d3436';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Triangle (custom path)
+      ctx.beginPath();
+      ctx.moveTo(270, 190);
+      ctx.lineTo(340, 140);
+      ctx.lineTo(410, 190);
+      ctx.closePath();
+      ctx.fillStyle = '#06d6a0';
+      ctx.fill();
+      ctx.strokeStyle = '#118ab2';
+      ctx.stroke();
+
+      // Text (fill + stroke)
+      ctx.font = 'bold 20px Segoe UI';
+      ctx.fillStyle = '#333';
+      ctx.fillText('Hello, Canvas!', 30, 260);
+      ctx.strokeStyle = '#888';
+      ctx.strokeText('Hello, Canvas!', 30, 260);
+
+      // Semi-transparent overlay circle
+      ctx.beginPath();
+      ctx.arc(140, 240, 30, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 107, 107, 0.4)';
+      ctx.fill();
+    }
+
+    draw();
+    document.getElementById('redraw').addEventListener('click', draw);
+  </script>
+</body>
+</html>

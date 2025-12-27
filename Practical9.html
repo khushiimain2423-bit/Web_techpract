@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive & Mobile-First Design Demo</title>
+
+  <style>
+    /* ----------------------------- */
+    /* MOBILE-FIRST BASE STYLES      */
+    /* ----------------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6f9;
+      padding: 15px;
+    }
+
+    header {
+      background: #1e40af;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .card h2 {
+      color: #1e40af;
+      margin-bottom: 10px;
+    }
+
+    /* ----------------------------- */
+    /* TABLET SIZE — min-width: 600px */
+    /* ----------------------------- */
+    @media (min-width: 600px) {
+      .container {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        width: calc(50% - 20px);
+      }
+    }
+
+    /* ----------------------------- */
+    /* DESKTOP SIZE — min-width: 900px */
+    /* ----------------------------- */
+    @media (min-width: 900px) {
+      .container {
+        max-width: 1100px;
+        margin: auto;
+      }
+
+      .card {
+        width: calc(33.33% - 20px);
+      }
+
+      header {
+        padding: 40px 20px;
+        font-size: 22px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Responsive Webpage Using Media Queries</h1>
+    <p>Mobile-First Layout • Tablet • Desktop</p>
+  </header>
+
+  <section class="container">
+
+    <div class="card">
+      <h2>Mobile-First</h2>
+      <p>The design begins with a simple single-column layout optimized for small screens first.</p>
+    </div>
+
+    <div class="card">
+      <h2>Tablet View</h2>
+      <p>At 600px and above, the layout switches into a two-column flexible grid.</p>
+    </div>
+
+    <div class="card">
+      <h2>Desktop View</h2>
+      <p>At 900px and above, the design becomes a three-column layout with additional spacing.</p>
+    </div>
+
+    <div class="card">
+      <h2>Responsive Cards</h2>
+      <p>The cards automatically adjust their width based on screen size using media queries.</p>
+    </div>
+
+    <div class="card">
+      <h2>Smooth Scaling</h2>
+      <p>The entire layout scales smoothly because of flexible widths and breakpoints.</p>
+    </div>
+
+    <div class="card">
+      <h2>Modern UI</h2>
+      <p>Rounded corners, shadows, and fluid spacing give the layout a clean, modern look.</p>
+    </div>
+
+  </section>
+
+</body>
+</html>

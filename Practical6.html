@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Inline, Internal & External Demo</title>
+
+  <!-- EXTERNAL CSS FILE -->
+  <link rel="stylesheet" href="q1.css" />
+
+  <!-- INTERNAL CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      margin: 0;
+      padding: 20px;
+    }
+    header {
+      background: #2563eb;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+    }
+    .container {
+      background: #fff;
+      max-width: 800px;
+      margin: 25px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #1e40af;
+    }
+    p {
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .external-btn {
+      padding: 10px 15px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>CSS Styling Methods Demo</h1>
+  </header>
+
+  <div class="container">
+
+    <!-- INLINE CSS -->
+    <h2>1. Inline CSS</h2>
+    <p style="color: green; font-size: 18px;">This paragraph is styled using <strong>inline CSS</strong> (color + font size).</p>
+
+    <!-- INTERNAL CSS -->
+    <h2>2. Internal CSS</h2>
+    <p>This section uses styles applied inside the &lt;style&gt; tag in the &lt;head&gt;.</p>
+
+    <!-- EXTERNAL CSS -->
+    <h2>3. External CSS</h2>
+    <p>The button below is styled using an <strong>external CSS</strong> file (styles.css).</p>
+
+    <button class="external-btn">External CSS Button</button>
+
+  </div>
+
+</body>
+</html>

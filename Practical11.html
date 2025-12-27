@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arithmetic Operations</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculator {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    input[type="number"] {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #2980b9;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 8px;
+      border: none;
+      border-radius: 6px;
+      background-color: #2980b9;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #3498db;
+      transform: scale(1.1);
+    }
+
+    button:active {
+      background-color: #1f618d;
+      transform: scale(0.95);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #e74c3c;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h1>Arithmetic Calculator</h1>
+    <input type="number" id="num1" placeholder="Enter first number">
+    <input type="number" id="num2" placeholder="Enter second number">
+
+    <div>
+      <button onclick="add()">Add</button>
+      <button onclick="subtract()">Subtract</button>
+      <button onclick="multiply()">Multiply</button>
+      <button onclick="divide()">Divide</button>
+    </div>
+
+    <div id="result">Result will appear here</div>
+  </div>
+
+  <script>
+    function getValues() {
+      let n1 = parseFloat(document.getElementById("num1").value);
+      let n2 = parseFloat(document.getElementById("num2").value);
+      return [n1, n2];
+    }
+
+    function add() {
+      let [n1, n2] = getValues();
+      document.getElementById("result").innerText = "Result: " + (n1 + n2);
+    }
+
+    function subtract() {
+      let [n1, n2] = getValues();
+      document.getElementById("result").innerText = "Result: " + (n1 - n2);
+    }
+
+    function multiply() {
+      let [n1, n2] = getValues();
+      document.getElementById("result").innerText = "Result: " + (n1 * n2);
+    }
+
+    function divide() {
+      let [n1, n2] = getValues();
+      if (n2 === 0) {
+        document.getElementById("result").innerText = "Error: Division by zero!";
+      } else {
+        document.getElementById("result").innerText = "Result: " + (n1 / n2);
+      }
+    }
+  </script>
+
+</body>
+</html>

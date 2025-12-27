@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semantic HTML Webpage Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f7fa;
+      color: #333;
+    }
+
+    header, nav, section, article, aside, footer {
+      padding: 20px;
+      margin: 10px auto;
+      max-width: 1000px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    header {
+      text-align: center;
+      background: #2563eb;
+      color: #fff;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #2563eb;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .content-wrapper {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 20px;
+    }
+
+    footer {
+      text-align: center;
+      background: #1e293b;
+      color: #fff;
+    }
+
+    @media (max-width: 700px) {
+      .content-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>My Semantic HTML Webpage</h1>
+    <p>Designed using semantic HTML5 elements</p>
+  </header>
+
+  <!-- NAVIGATION BAR -->
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#articles">Articles</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN CONTENT AREA WITH ARTICLE + ASIDE -->
+  <main class="content-wrapper">
+
+    <!-- ARTICLE SECTION -->
+    <section id="home">
+      <h2>Welcome</h2>
+      <p>This webpage demonstrates the use of <strong>semantic HTML elements</strong> to create a well-structured layout.</p>
+    </section>
+
+    <aside>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#articles">Latest Articles</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <!-- ARTICLE SECTION -->
+  <article id="articles">
+    <h2>Featured Article</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed a neque vel nisi sodales porttitor. Curabitur sodales sem massa, sed malesuada mauris vulputate id.</p>
+    <p>Semantic elements help screen readers, improve SEO, and make code cleaner and more meaningful.</p>
+  </article>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>We create clean and structured webpages using HTML5 semantic tags for clarity and accessibility.</p>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email us at: <a href="mailto:info@example.com">info@example.com</a></p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Khushi.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+/* External CSS file: styles.css */
+
+.external-btn {
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 16px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.external-btn:hover {
+  background: #1e40af;
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DOM Manipulation Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    h1 {
+      color: darkblue;
+    }
+    p {
+      color: darkgreen;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005a9e;
+    }
+  </style>
+</head>
+<body>
+  <!-- Elements to manipulate -->
+  <h1 id="title">Original Title</h1>
+  <p class="description">This is the original description.</p>
+  <button id="changeBtn">Change Content</button>
+
+  <!-- JavaScript -->
+  <script>
+    // 1. Using getElementById()
+    const titleElement = document.getElementById("title");
+
+    // 2. Using querySelector()
+    const descriptionElement = document.querySelector(".description");
+
+    // 3. Manipulating innerHTML when button is clicked
+    document.getElementById("changeBtn").addEventListener("click", function() {
+      // Change the title text
+      titleElement.innerHTML = "Updated Title using getElementById()";
+
+      // Change the description text
+      descriptionElement.innerHTML = "Updated description using querySelector() and innerHTML.";
+
+      // Add some styling dynamically
+      titleElement.style.color = "crimson";
+      descriptionElement.style.fontWeight = "bold";
+});
+  </script>
+</body>
+</html>

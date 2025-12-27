@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Show/Hide & Toggle Demo</title>
+  <style>
+    /* General page styling */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      margin: 0;
+      padding: 40px;
+      text-align: center;
+      color: #333;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    /* Card element */
+    .card {
+      display: inline-block;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin: 20px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    /* Hidden class */
+    .hidden {
+      display: none;
+    }
+
+    /* Highlight class */
+    .highlight {
+      background: #ffe6e6;
+      color: #d60000;
+      font-weight: bold;
+      border: 2px solid #d60000;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+/* Button styling */
+    button {
+      margin: 8px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background: #007BFF;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 Interactive Show/Hide & Toggle Demo</h1>
+
+  <!-- Card element -->
+  <div id="card" class="card">
+    <p id="text">Hello Khushi 👋 I am a stylish card element!</p>
+  </div>
+
+  <!-- Buttons -->
+  <div>
+    <button onclick="showElement()">Show</button>
+    <button onclick="hideElement()">Hide</button>
+    <button onclick="toggleElement()">Toggle Show/Hide</button>
+    <button onclick="toggleHighlight()">Toggle Highlight</button>
+  </div>
+
+  <script>
+    const el = document.getElementById("card");
+
+    // Show element
+    function showElement() {
+      el.classList.remove("hidden");
+    }
+
+    // Hide element
+    function hideElement() {
+      el.classList.add("hidden");
+    }
+
+ // Toggle visibility
+    function toggleElement() {
+      el.classList.toggle("hidden");
+    }
+
+    // Toggle highlight style
+    function toggleHighlight() {
+      const text = document.getElementById("text");
+      text.classList.toggle("highlight");
+    }
+  </script>
+</body>
+</html>
